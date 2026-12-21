@@ -1,300 +1,590 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yalda Night 2026 · Winter Solstice Countdown</title>
-  <meta name="description" content="Live countdown to the Winter Solstice and Yalda Night 2026 — the longest night of the year.">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0a12">
+<title>Yalda Moment · Winter Solstice 2026</title>
+<meta name="description" content="Celebrate the exact moment of the Winter Solstice.">
 
-    :root {
-      --bg: #0c0a12;
-      --card: #16121f;
-      --accent: #e63956;
-      --gold: #f4c430;
-      --text: #f5f0eb;
-      --muted: #a89f96;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+:root {
+  --bg:#0c0a12;
+  --card:#16121f;
+  --accent:#e63956;
+  --gold:#f4c430;
+  --text:#f5f0eb;
+  --muted:#a89f96;
+}
 
-    body {
-      min-height: 100vh;
-      background: 
-        radial-gradient(ellipse at 20% 20%, #2a1a2e 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, #1a0f1f 0%, transparent 50%),
-        var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1rem;
-      overflow-x: hidden;
-    }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-    .container {
-      max-width: 680px;
-      width: 100%;
-      text-align: center;
-    }
+body {
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 20% 20%,#2a1a2e 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 80%,#1a0f1f 0%,transparent 50%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:2rem 1rem;
+  overflow-x:hidden;
+}
 
-    .badge {
-      display: inline-block;
-      background: rgba(230, 57, 86, 0.15);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.4rem 1rem;
-      border-radius: 999px;
-      margin-bottom: 1.5rem;
-      border: 1px solid rgba(230, 57, 86, 0.3);
-    }
+.container {
+  max-width:680px;
+  width:100%;
+  text-align:center;
+}
 
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.2rem, 6vw, 3.4rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 0.6rem;
-      background: linear-gradient(135deg, #fff 30%, var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
+.badge {
+  display:inline-block;
+  background:rgba(230,57,86,.15);
+  color:var(--accent);
+  font-size:.75rem;
+  letter-spacing:.12em;
+  padding:.4rem 1rem;
+  border-radius:999px;
+  margin-bottom:1.5rem;
+  border:1px solid rgba(230,57,86,.3);
+}
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 2.5rem;
-      line-height: 1.5;
-    }
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,6vw,3.4rem);
+  margin-bottom:.6rem;
+  background:linear-gradient(135deg,#fff 30%,var(--gold));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
 
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      margin-bottom: 2.5rem;
-    }
+.subtitle {
+  color:var(--muted);
+  font-size:1.05rem;
+  margin-bottom:2.5rem;
+  line-height:1.5;
+}
 
-    .unit {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 16px;
-      padding: 1.25rem 0.5rem;
-      position: relative;
-      overflow: hidden;
-    }
+.countdown {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:.75rem;
+  margin-bottom:2.5rem;
+}
 
-    .unit::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    }
+.unit {
+  background:var(--card);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;
+  padding:1.25rem .5rem;
+}
 
-    .number {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1;
-    }
+.unit::before {
+  content:'';
+  display:block;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  margin:-1.25rem -.5rem 1.25rem;
+}
 
-    .label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-top: 0.4rem;
-    }
+.number {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,5vw,2.8rem);
+  font-weight:700;
+}
 
-    .info {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 16px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      text-align: left;
-    }
+.label {
+  font-size:.7rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--muted);
+  margin-top:.4rem;
+}
 
-    .info p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      margin-bottom: 0.8rem;
-    }
+.passed {
+  display:none;
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;
+  color:var(--gold);
+  margin:2rem 0;
+  line-height:1.7;
+}
 
-    .info p:last-child {
-      margin-bottom: 0;
-    }
+.info {
+  background:var(--card);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;
+  padding:1.5rem;
+  margin-bottom:2rem;
+  text-align:left;
+}
 
-    .info strong {
-      color: var(--text);
-    }
+.info p {
+  color:var(--muted);
+  font-size:.95rem;
+  line-height:1.6;
+  margin-bottom:.8rem;
+}
 
-    .times {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-top: 1rem;
-      font-size: 0.9rem;
-    }
+.info strong {
+  color:var(--text);
+}
 
-    .time-box {
-      background: rgba(0,0,0,0.25);
-      padding: 0.75rem;
-      border-radius: 10px;
-    }
+.times {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  margin-top:1rem;
+  font-size:.9rem;
+}
 
-    .time-box span {
-      display: block;
-      color: var(--muted);
-      font-size: 0.75rem;
-      margin-bottom: 0.25rem;
-    }
+.time-box {
+  background:rgba(0,0,0,.25);
+  padding:.75rem;
+  border-radius:10px;
+}
 
-    .footer {
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 1.5rem;
-    }
+.time-box span {
+  display:block;
+  color:var(--muted);
+  font-size:.75rem;
+  margin-bottom:.25rem;
+}
 
-    .footer a {
-      color: var(--gold);
-      text-decoration: none;
-    }
+.footer {
+  color:var(--muted);
+  font-size:.8rem;
+  margin-top:1.5rem;
+}
 
-    .passed {
-      display: none;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      color: var(--gold);
-      margin: 2rem 0;
-    }
+/* CELEBRATION SCREEN */
 
-    @media (max-width: 480px) {
-      .countdown {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .times {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+#celebration {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  overflow:hidden;
+  text-align:center;
+  padding:20px;
+  background:
+    radial-gradient(circle,#641522 0%,#290812 55%,#080307 100%);
+}
+
+#celebration.active {
+  display:flex;
+  animation:sceneIn 1s ease forwards;
+}
+
+@keyframes sceneIn {
+  from {opacity:0}
+  to {opacity:1}
+}
+
+#fruit {
+  width:clamp(140px,35vw,230px);
+  height:auto;
+  z-index:3;
+  filter:drop-shadow(0 0 25px #ff243f);
+  transform-origin:center;
+}
+
+#fruit.burst {
+  animation:fruitBurst .65s ease-in forwards;
+}
+
+@keyframes fruitBurst {
+  0% {transform:scale(1) rotate(0);opacity:1}
+  35% {transform:scale(1.3) rotate(-12deg)}
+  100% {transform:scale(2.5) rotate(15deg);opacity:0}
+}
+
+.seed {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:12px;
+  height:17px;
+  border-radius:60% 40% 60% 40%;
+  background:radial-gradient(circle at 30% 25%,#ffd1d5,#f01840 45%,#760016);
+  box-shadow:0 0 12px #ff3555;
+  pointer-events:none;
+  z-index:4;
+  animation:seedFly 1.9s cubic-bezier(.15,.7,.3,1) forwards;
+}
+
+@keyframes seedFly {
+  0% {
+    transform:translate(-50%,-50%) scale(.3) rotate(0);
+    opacity:1;
+  }
+  100% {
+    transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r));
+    opacity:0;
+  }
+}
+
+#yalda-message {
+  position:relative;
+  z-index:5;
+  opacity:0;
+  transform:translateY(25px);
+  animation:messageIn 1.3s ease 1.2s forwards;
+  margin-top:25px;
+}
+
+@keyframes messageIn {
+  to {opacity:1;transform:translateY(0)}
+}
+
+#yalda-message h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,9vw,68px);
+  color:#ffccd0;
+  text-shadow:0 0 25px #ff183f;
+  margin-bottom:15px;
+}
+
+#yalda-message p {
+  color:#f9d9c9;
+  font-size:clamp(16px,4vw,23px);
+  margin:10px 0;
+}
+
+#yalda-close {
+  position:relative;
+  z-index:6;
+  margin-top:30px;
+  padding:12px 32px;
+  border:1px solid #e8a4a4;
+  border-radius:30px;
+  background:transparent;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.flash {
+  position:absolute;
+  inset:0;
+  background:#ff5365;
+  pointer-events:none;
+  z-index:2;
+  animation:flash .65s ease-out forwards;
+}
+
+@keyframes flash {
+  from {opacity:.85}
+  to {opacity:0}
+}
+
+@media(max-width:480px) {
+  .countdown {grid-template-columns:repeat(2,1fr)}
+  .times {grid-template-columns:1fr}
+}
+</style>
 </head>
+
 <body>
-  <div class="container">
-    <div class="badge">Shab-e Yalda · شب یلدا</div>
-    
-    <h1>Winter Solstice 2026</h1>
-    <p class="subtitle">
-      The longest night of the year.<br>
-      Countdown to the exact moment of the solstice.
-    </p>
 
-    <div class="countdown" id="countdown">
-      <div class="unit">
-        <div class="number" id="days">0</div>
-        <div class="label">Days</div>
-      </div>
-      <div class="unit">
-        <div class="number" id="hours">0</div>
-        <div class="label">Hours</div>
-      </div>
-      <div class="unit">
-        <div class="number" id="minutes">0</div>
-        <div class="label">Minutes</div>
-      </div>
-      <div class="unit">
-        <div class="number" id="seconds">0</div>
-        <div class="label">Seconds</div>
-      </div>
+<div class="container">
+
+  <div class="badge">Shab-e Yalda · شب یلدا</div>
+
+  <h1>Winter Solstice 2026</h1>
+
+  <p class="subtitle">
+    The longest night of the year.<br>
+    Countdown to the exact moment of the solstice.
+  </p>
+
+  <div class="countdown" id="countdown">
+
+    <div class="unit">
+      <div class="number" id="days">0</div>
+      <div class="label">Days</div>
     </div>
 
-    <div class="passed" id="passed">
-      ✨ The solstice has arrived.<br>
-      <span style="font-size:1.1rem; color:var(--muted); font-family:Inter,sans-serif;">
-        Welcome to the longest night — Yalda Mubarak.
-      </span>
+    <div class="unit">
+      <div class="number" id="hours">00</div>
+      <div class="label">Hours</div>
     </div>
 
-    <div class="info">
-      <p>
-        <strong>Yalda Night</strong> (Shab-e Yalda / شب یلدا) is the Persian celebration of the winter solstice — 
-        the longest night of the year. Families gather, eat pomegranate and watermelon, 
-        read Hafez, and stay up until the light returns.
-      </p>
-      <p>
-        In 2026 the astronomical winter solstice occurs at <strong>20:50 UTC on 21 December</strong>.
-      </p>
-      
-      <div class="times">
-        <div class="time-box">
-          <span>Tehran (IRST)</span>
-          <strong>00:20 — 22 Dec</strong>
-        </div>
-        <div class="time-box">
-          <span>Your local time</span>
-          <strong id="local-time">—</strong>
-        </div>
-      </div>
+    <div class="unit">
+      <div class="number" id="minutes">00</div>
+      <div class="label">Minutes</div>
     </div>
 
-    <p class="footer">
-      Made for the longest night · Share freely
-    </p>
+    <div class="unit">
+      <div class="number" id="seconds">00</div>
+      <div class="label">Seconds</div>
+    </div>
+
   </div>
 
-  <script>
-    // Exact solstice moment: 21 Dec 2026 20:50:00 UTC
-    const solstice = new Date(Date.UTC(2026, 11, 21, 20, 50, 0));
+  <div class="passed" id="passed">
+    ✨ The solstice has arrived.<br>
+    <span style="font-size:1.1rem;color:var(--muted);font-family:Inter,sans-serif">
+      Welcome to the longest night — Yalda Mubarak.
+    </span>
+  </div>
 
-    function update() {
-      const now = new Date();
-      const diff = solstice - now;
+  <div class="info">
 
-      if (diff <= 0) {
-        document.getElementById('countdown').style.display = 'none';
-        document.getElementById('passed').style.display = 'block';
-        return;
-      }
+    <p>
+      <strong>Yalda Night</strong>
+      (Shab-e Yalda / شب یلدا) is the Persian celebration
+      of the winter solstice — the longest night of the year.
+      Families gather, eat pomegranate and watermelon,
+      read Hafez, and stay up until the light returns.
+    </p>
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    <p>
+      In 2026 the astronomical winter solstice occurs at
+      <strong>20:50 UTC on 21 December.</strong>
+    </p>
 
-      document.getElementById('days').textContent = days;
-      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    <div class="times">
 
-      // Show local time of the solstice
-      const local = solstice.toLocaleString(undefined, {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZoneName: 'short'
-      });
-      document.getElementById('local-time').textContent = local;
+      <div class="time-box">
+        <span>Tehran (IRST)</span>
+        <strong>00:20 — 22 Dec</strong>
+      </div>
+
+      <div class="time-box">
+        <span>Your local time</span>
+        <strong id="local-time">—</strong>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="footer">
+    Made for the longest night · Share freely
+  </p>
+
+</div>
+
+<!-- FULL SCREEN CELEBRATION -->
+
+<div id="celebration">
+
+  <!-- Original vector pomegranate -->
+  <svg id="fruit" viewBox="0 0 200 220"
+       xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+      <radialGradient id="pom" cx="35%" cy="25%">
+        <stop offset="0%" stop-color="#ff9a9e"/>
+        <stop offset="35%" stop-color="#ed2445"/>
+        <stop offset="100%" stop-color="#79051d"/>
+      </radialGradient>
+      <radialGradient id="inside">
+        <stop offset="0%" stop-color="#ff9eac"/>
+        <stop offset="100%" stop-color="#a90029"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Crown -->
+    <path d="M75 48 L65 12 L88 34 L100 3 L111 34 L135 12 L125 51"
+          fill="#a90d29" stroke="#ff7786" stroke-width="4"
+          stroke-linejoin="round"/>
+
+    <!-- Fruit body -->
+    <path d="M100 48
+      C55 25 17 70 27 125
+      C35 181 72 207 100 197
+      C128 207 165 181 173 125
+      C183 70 145 25 100 48Z"
+      fill="url(#pom)" stroke="#ff7786" stroke-width="3"/>
+
+    <!-- Highlight -->
+    <ellipse cx="57" cy="93" rx="12" ry="25"
+             fill="#ffc0c5" opacity=".3"
+             transform="rotate(25 57 93)"/>
+
+    <!-- Inner seeds -->
+    <g fill="url(#inside)">
+      <ellipse cx="77" cy="95" rx="8" ry="12"/>
+      <ellipse cx="105" cy="83" rx="8" ry="12"/>
+      <ellipse cx="130" cy="102" rx="8" ry="12"/>
+      <ellipse cx="67" cy="133" rx="8" ry="12"/>
+      <ellipse cx="97" cy="125" rx="8" ry="12"/>
+      <ellipse cx="127" cy="142" rx="8" ry="12"/>
+      <ellipse cx="88" cy="162" rx="8" ry="12"/>
+      <ellipse cx="112" cy="168" rx="8" ry="12"/>
+    </g>
+
+  </svg>
+
+  <div id="yalda-message">
+    <h2>Yalda Mubarak!</h2>
+    <p>✨ The Winter Solstice has arrived ✨</p>
+    <p>May light return, and hope bloom again.</p>
+    <p style="font-size:32px">❤️ 🍉 ❤️</p>
+  </div>
+
+  <button id="yalda-close">Continue</button>
+
+</div>
+
+<script>
+
+// Exact astronomical solstice:
+// 21 December 2026 at 20:50 UTC
+
+const solstice = new Date(Date.UTC(2026,11,21,20,50,0));
+
+const celebration = document.getElementById('celebration');
+const fruit = document.getElementById('fruit');
+
+let celebrationStarted = false;
+
+// Update local time
+
+document.getElementById('local-time').textContent =
+  solstice.toLocaleString(undefined,{
+    weekday:'short',
+    month:'short',
+    day:'numeric',
+    hour:'2-digit',
+    minute:'2-digit',
+    timeZoneName:'short'
+  });
+
+// Pomegranate explosion
+
+function celebrateYalda() {
+
+  if (celebrationStarted) return;
+
+  celebrationStarted = true;
+
+  celebration.classList.add('active');
+
+  // Fruit shaking
+
+  fruit.animate([
+    {transform:'translateX(0) rotate(0)'},
+    {transform:'translateX(-8px) rotate(-8deg)'},
+    {transform:'translateX(8px) rotate(8deg)'},
+    {transform:'translateX(-5px) rotate(-5deg)'},
+    {transform:'translateX(0) rotate(0)'}
+  ],{
+    duration:700,
+    iterations:1
+  });
+
+  // Explosion
+
+  setTimeout(() => {
+
+    fruit.classList.add('burst');
+
+    // Flash effect
+
+    const flash = document.createElement('div');
+    flash.className = 'flash';
+    celebration.appendChild(flash);
+
+    setTimeout(() => flash.remove(),700);
+
+    // Flying pomegranate seeds
+
+    for(let i=0;i<120;i++){
+
+      const seed = document.createElement('div');
+      seed.className = 'seed';
+
+      const angle = Math.random()*Math.PI*2;
+      const distance = 100 + Math.random() *
+        Math.max(window.innerWidth,window.innerHeight)*0.7;
+
+      seed.style.setProperty(
+        '--x',Math.cos(angle)*distance+'px'
+      );
+
+      seed.style.setProperty(
+        '--y',Math.sin(angle)*distance+'px'
+      );
+
+      seed.style.setProperty(
+        '--r',Math.random()*1200+'deg'
+      );
+
+      seed.style.animationDelay =
+        Math.random()*0.25+'s';
+
+      celebration.appendChild(seed);
+
+      setTimeout(()=>seed.remove(),2500);
     }
 
-    update();
-    setInterval(update, 1000);
-  </script>
+  },700);
+}
+
+// Countdown
+
+function update(){
+
+  const now = new Date();
+  const diff = solstice-now;
+
+  if(diff<=0){
+
+    document.getElementById('countdown').style.display='none';
+    document.getElementById('passed').style.display='block';
+
+    celebrateYalda();
+
+    return;
+  }
+
+  const days = Math.floor(diff/86400000);
+  const hours = Math.floor((diff%86400000)/3600000);
+  const minutes = Math.floor((diff%3600000)/60000);
+  const seconds = Math.floor((diff%60000)/1000);
+
+  document.getElementById('days').textContent=days;
+
+  document.getElementById('hours').textContent=
+    String(hours).padStart(2,'0');
+
+  document.getElementById('minutes').textContent=
+    String(minutes).padStart(2,'0');
+
+  document.getElementById('seconds').textContent=
+    String(seconds).padStart(2,'0');
+}
+
+// Close celebration
+
+document.getElementById('yalda-close').addEventListener(
+  'click',()=>{
+    celebration.classList.remove('active');
+  }
+);
+
+// Start
+
+update();
+setInterval(update,1000);
+
+</script>
+
 </body>
 </html>
