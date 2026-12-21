@@ -1,22 +1,25 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0c0a12">
-<title>Yalda Moment · Winter Solstice 2026</title>
-<meta name="description" content="Celebrate the exact moment of the Winter Solstice.">
+<meta name="theme-color" content="#100811">
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<title>لحظه یلدا | لحظه انقلاب زمستانی</title>
+
+<meta name="description" content="شمارش معکوس تا لحظه دقیق انقلاب زمستانی؛ آغاز زمستان نجومی و بلندترین شب سال.">
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#0c0a12;
-  --card:#16121f;
+  --bg:#100811;
+  --card:#1c1420;
   --accent:#e63956;
-  --gold:#f4c430;
-  --text:#f5f0eb;
-  --muted:#a89f96;
+  --gold:#f4c76b;
+  --text:#fff6ee;
+  --muted:#c0aeb8;
 }
 
 * {
@@ -28,21 +31,20 @@
 body {
   min-height:100vh;
   background:
-    radial-gradient(ellipse at 20% 20%,#2a1a2e 0%,transparent 50%),
-    radial-gradient(ellipse at 80% 80%,#1a0f1f 0%,transparent 50%),
+    radial-gradient(ellipse at 20% 20%,#3a1a2e 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 80%,#29101f 0%,transparent 50%),
     var(--bg);
   color:var(--text);
-  font-family:Inter,system-ui,sans-serif;
+  font-family:'Vazirmatn',sans-serif;
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:center;
-  padding:2rem 1rem;
+  padding:45px 16px;
   overflow-x:hidden;
 }
 
 .container {
-  max-width:680px;
+  max-width:720px;
   width:100%;
   text-align:center;
 }
@@ -50,20 +52,19 @@ body {
 .badge {
   display:inline-block;
   background:rgba(230,57,86,.15);
-  color:var(--accent);
-  font-size:.75rem;
-  letter-spacing:.12em;
-  padding:.4rem 1rem;
+  color:#ff8192;
+  font-size:.85rem;
+  padding:7px 22px;
   border-radius:999px;
-  margin-bottom:1.5rem;
+  margin-bottom:22px;
   border:1px solid rgba(230,57,86,.3);
 }
 
 h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(2.2rem,6vw,3.4rem);
-  margin-bottom:.6rem;
-  background:linear-gradient(135deg,#fff 30%,var(--gold));
+  font-size:clamp(2rem,7vw,3.3rem);
+  font-weight:800;
+  margin-bottom:12px;
+  background:linear-gradient(135deg,#fff 20%,var(--gold));
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
 }
@@ -71,103 +72,118 @@ h1 {
 .subtitle {
   color:var(--muted);
   font-size:1.05rem;
-  margin-bottom:2.5rem;
-  line-height:1.5;
+  line-height:2;
+  margin-bottom:38px;
 }
 
 .countdown {
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:.75rem;
-  margin-bottom:2.5rem;
+  gap:12px;
+  margin-bottom:35px;
+  direction:ltr;
 }
 
 .unit {
   background:var(--card);
-  border:1px solid rgba(255,255,255,.06);
-  border-radius:16px;
-  padding:1.25rem .5rem;
-}
-
-.unit::before {
-  content:'';
-  display:block;
-  height:2px;
-  background:linear-gradient(90deg,transparent,var(--accent),transparent);
-  margin:-1.25rem -.5rem 1.25rem;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:17px;
+  padding:20px 8px;
 }
 
 .number {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(1.8rem,5vw,2.8rem);
+  font-size:clamp(2rem,6vw,3rem);
   font-weight:700;
+  color:#fff;
+  font-variant-numeric:tabular-nums;
 }
 
 .label {
-  font-size:.7rem;
-  text-transform:uppercase;
-  letter-spacing:.1em;
+  font-size:.8rem;
   color:var(--muted);
-  margin-top:.4rem;
+  margin-top:5px;
 }
 
 .passed {
   display:none;
-  font-family:'Playfair Display',serif;
-  font-size:1.6rem;
+  font-size:1.3rem;
   color:var(--gold);
-  margin:2rem 0;
-  line-height:1.7;
+  line-height:2;
+  margin:30px 0;
 }
 
 .info {
   background:var(--card);
-  border:1px solid rgba(255,255,255,.06);
-  border-radius:16px;
-  padding:1.5rem;
-  margin-bottom:2rem;
-  text-align:left;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:18px;
+  padding:25px;
+  text-align:right;
+  margin-bottom:22px;
+}
+
+.info h2 {
+  font-size:1.3rem;
+  color:var(--gold);
+  margin-bottom:15px;
 }
 
 .info p {
-  color:var(--muted);
-  font-size:.95rem;
-  line-height:1.6;
-  margin-bottom:.8rem;
+  color:#dfd2d7;
+  font-size:.96rem;
+  line-height:2.3;
+  margin-bottom:14px;
 }
 
 .info strong {
-  color:var(--text);
+  color:#fff;
+}
+
+.highlight {
+  border-right:3px solid var(--accent);
+  padding:12px 16px;
+  margin:20px 0;
+  background:rgba(230,57,86,.07);
+  border-radius:5px;
+  color:#ffe1dc;
+  line-height:2.2;
 }
 
 .times {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:1rem;
-  margin-top:1rem;
-  font-size:.9rem;
+  gap:12px;
+  margin-top:20px;
+  direction:rtl;
 }
 
 .time-box {
-  background:rgba(0,0,0,.25);
-  padding:.75rem;
-  border-radius:10px;
+  background:rgba(0,0,0,.2);
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
 }
 
 .time-box span {
   display:block;
   color:var(--muted);
-  font-size:.75rem;
-  margin-bottom:.25rem;
+  font-size:.8rem;
+  margin-bottom:7px;
+}
+
+.time-box strong {
+  font-size:.95rem;
+  direction:ltr;
+  display:block;
 }
 
 .footer {
   color:var(--muted);
   font-size:.8rem;
-  margin-top:1.5rem;
+  margin-top:25px;
+  line-height:2;
 }
 
-/* CELEBRATION SCREEN */
+/* صفحه جشن */
 
 #celebration {
   position:fixed;
@@ -181,7 +197,7 @@ h1 {
   text-align:center;
   padding:20px;
   background:
-    radial-gradient(circle,#641522 0%,#290812 55%,#080307 100%);
+    radial-gradient(circle,#701626 0%,#300812 55%,#090307 100%);
 }
 
 #celebration.active {
@@ -251,8 +267,7 @@ h1 {
 }
 
 #yalda-message h2 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(38px,9vw,68px);
+  font-size:clamp(35px,9vw,65px);
   color:#ffccd0;
   text-shadow:0 0 25px #ff183f;
   margin-bottom:15px;
@@ -260,8 +275,9 @@ h1 {
 
 #yalda-message p {
   color:#f9d9c9;
-  font-size:clamp(16px,4vw,23px);
+  font-size:clamp(16px,4vw,22px);
   margin:10px 0;
+  line-height:2;
 }
 
 #yalda-close {
@@ -273,7 +289,8 @@ h1 {
   border-radius:30px;
   background:transparent;
   color:white;
-  font-size:16px;
+  font-family:inherit;
+  font-size:15px;
   cursor:pointer;
 }
 
@@ -292,8 +309,16 @@ h1 {
 }
 
 @media(max-width:480px) {
-  .countdown {grid-template-columns:repeat(2,1fr)}
-  .times {grid-template-columns:1fr}
+  .countdown {
+    grid-template-columns:repeat(2,1fr);
+  }
+  .times {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .seed {animation-duration:.5s}
 }
 </style>
 </head>
@@ -302,87 +327,151 @@ h1 {
 
 <div class="container">
 
-  <div class="badge">Shab-e Yalda · شب یلدا</div>
+  <div class="badge">شب یلدا · جشن بازگشت روشنایی</div>
 
-  <h1>Winter Solstice 2026</h1>
+  <h1>لحظه انقلاب زمستانی</h1>
 
   <p class="subtitle">
-    The longest night of the year.<br>
-    Countdown to the exact moment of the solstice.
+    شمارش معکوس تا لحظه‌ای که طول شب به بیشترین اندازه خود می‌رسد
+    و خورشید سفر بازگشت به سوی روشنایی را آغاز می‌کند.
   </p>
 
   <div class="countdown" id="countdown">
 
     <div class="unit">
       <div class="number" id="days">0</div>
-      <div class="label">Days</div>
+      <div class="label">روز</div>
     </div>
 
     <div class="unit">
       <div class="number" id="hours">00</div>
-      <div class="label">Hours</div>
+      <div class="label">ساعت</div>
     </div>
 
     <div class="unit">
       <div class="number" id="minutes">00</div>
-      <div class="label">Minutes</div>
+      <div class="label">دقیقه</div>
     </div>
 
     <div class="unit">
       <div class="number" id="seconds">00</div>
-      <div class="label">Seconds</div>
+      <div class="label">ثانیه</div>
     </div>
 
   </div>
 
   <div class="passed" id="passed">
-    ✨ The solstice has arrived.<br>
-    <span style="font-size:1.1rem;color:var(--muted);font-family:Inter,sans-serif">
-      Welcome to the longest night — Yalda Mubarak.
+    ✨ لحظه انقلاب زمستانی فرا رسید!<br>
+    <span style="font-size:1rem;color:var(--muted)">
+      یلدایتان خجسته؛ روشنایی در راه است.
     </span>
   </div>
 
   <div class="info">
 
+    <h2>انقلاب زمستانی چیست؟</h2>
+
     <p>
-      <strong>Yalda Night</strong>
-      (Shab-e Yalda / شب یلدا) is the Persian celebration
-      of the winter solstice — the longest night of the year.
-      Families gather, eat pomegranate and watermelon,
-      read Hafez, and stay up until the light returns.
+      زمین در مداری تقریباً بیضوی به دور خورشید می‌گردد و محور
+      چرخش آن نسبت به صفحه مدار، حدود ۲۳/۴ درجه انحراف دارد.
+      همین انحراف باعث می‌شود در طول سال، زاویه تابش خورشید
+      و طول روز و شب در نیمکره‌های شمالی و جنوبی تغییر کند.
     </p>
 
     <p>
-      In 2026 the astronomical winter solstice occurs at
-      <strong>20:50 UTC on 21 December.</strong>
+      <strong>انقلاب زمستانی</strong> لحظه‌ای نجومی است که خورشید
+      به جنوبی‌ترین موقعیت ظاهری خود در آسمان می‌رسد.
+      در نیمکره شمالی، این لحظه با کوتاه‌ترین روز و بلندترین
+      شب سال همراه است.
+    </p>
+
+    <p>
+      پس از این لحظه، طول روزها به‌تدریج افزایش و طول شب‌ها
+      کاهش می‌یابد. به همین دلیل، انقلاب زمستانی در بسیاری
+      از فرهنگ‌ها نماد بازگشت روشنایی و آغاز دوباره است.
+    </p>
+
+    <div class="highlight">
+      انقلاب زمستانی، برخلاف نامش، یک روز یا یک شب نیست؛
+      یک لحظه دقیق نجومی است که در هر سال در زمانی مشخص
+      اتفاق می‌افتد.
+    </div>
+
+    <h2>چرا این لحظه با تحویل سال نوروز قابل مقایسه است؟</h2>
+
+    <p>
+      همان‌طور که در نوروز، لحظه <strong>اعتدال بهاری</strong>
+      و عبور ظاهری خورشید از استوای سماوی به سمت شمال،
+      مبنای نجومی آغاز سال خورشیدی است، در انقلاب زمستانی
+      نیز یک نقطه عطف دقیق در حرکت ظاهری سالانه خورشید
+      رخ می‌دهد.
+    </p>
+
+    <p>
+      در اعتدال بهاری، طول روز و شب تقریباً برابر می‌شود
+      و پس از آن روزها در نیمکره شمالی بلندتر می‌شوند.
+      در انقلاب زمستانی، طول روز به کمترین و طول شب
+      به بیشترین مقدار خود می‌رسد و پس از آن روند
+      افزایش طول روز آغاز می‌شود.
+    </p>
+
+    <div class="highlight">
+      بنابراین، اگر «لحظه تحویل سال» در نوروز را
+      لحظه گذار نجومی به بهار بدانیم، انقلاب زمستانی
+      نیز لحظه گذار نجومی به زمستان است؛
+      دو نقطه عطف در چرخه سالانه خورشید.
+    </div>
+
+    <h2>یلدا؛ جشن بلندترین شب سال</h2>
+
+    <p>
+      شب یلدا یا شب چله، در سنت ایرانی با طولانی‌ترین
+      شب سال پیوند خورده است. خانواده‌ها گرد هم می‌آیند،
+      انار و هندوانه می‌خورند، حافظ می‌خوانند و تا سپیده‌دم
+      در کنار یکدیگر می‌مانند.
+    </p>
+
+    <p>
+      انار سرخ، در کنار زیبایی و نمادپردازی فرهنگی‌اش،
+      یادآور زندگی و زایش است؛ و طلوع پس از بلندترین شب
+      سال، نوید بازگشت تدریجی روشنایی را می‌دهد.
+    </p>
+
+    <h2>زمان دقیق انقلاب زمستانی ۲۰۲۶</h2>
+
+    <p>
+      این رویداد در سال ۲۰۲۶ در تاریخ ۳۰ آذر،
+      برابر با ۲۱ دسامبر، در ساعت ۲۰:۵۰ به وقت هماهنگ جهانی
+      (UTC) رخ می‌دهد.
     </p>
 
     <div class="times">
 
       <div class="time-box">
-        <span>Tehran (IRST)</span>
-        <strong>00:20 — 22 Dec</strong>
+        <span>به وقت تهران</span>
+        <strong>۰۰:۲۰ بامداد ۱ دی</strong>
       </div>
 
       <div class="time-box">
-        <span>Your local time</span>
+        <span>به وقت محلی شما</span>
         <strong id="local-time">—</strong>
       </div>
 
     </div>
+
   </div>
 
   <p class="footer">
-    Made for the longest night · Share freely
+    از بلندترین شب تا بازگشت روشنایی ❤️<br>
+    یلدا، جشن امید و زندگی
   </p>
 
 </div>
 
-<!-- FULL SCREEN CELEBRATION -->
+<!-- صفحه جشن یلدا -->
 
 <div id="celebration">
 
-  <!-- Original vector pomegranate -->
   <svg id="fruit" viewBox="0 0 200 220"
        xmlns="http://www.w3.org/2000/svg">
 
@@ -398,12 +487,10 @@ h1 {
       </radialGradient>
     </defs>
 
-    <!-- Crown -->
     <path d="M75 48 L65 12 L88 34 L100 3 L111 34 L135 12 L125 51"
           fill="#a90d29" stroke="#ff7786" stroke-width="4"
           stroke-linejoin="round"/>
 
-    <!-- Fruit body -->
     <path d="M100 48
       C55 25 17 70 27 125
       C35 181 72 207 100 197
@@ -411,12 +498,10 @@ h1 {
       C183 70 145 25 100 48Z"
       fill="url(#pom)" stroke="#ff7786" stroke-width="3"/>
 
-    <!-- Highlight -->
     <ellipse cx="57" cy="93" rx="12" ry="25"
              fill="#ffc0c5" opacity=".3"
              transform="rotate(25 57 93)"/>
 
-    <!-- Inner seeds -->
     <g fill="url(#inside)">
       <ellipse cx="77" cy="95" rx="8" ry="12"/>
       <ellipse cx="105" cy="83" rx="8" ry="12"/>
@@ -431,19 +516,19 @@ h1 {
   </svg>
 
   <div id="yalda-message">
-    <h2>Yalda Mubarak!</h2>
-    <p>✨ The Winter Solstice has arrived ✨</p>
-    <p>May light return, and hope bloom again.</p>
+    <h2>یلدا مبارک!</h2>
+    <p>✨ لحظه انقلاب زمستانی فرا رسید ✨</p>
+    <p>از پس بلندترین شب، روشنایی دوباره آغاز می‌شود.</p>
     <p style="font-size:32px">❤️ 🍉 ❤️</p>
   </div>
 
-  <button id="yalda-close">Continue</button>
+  <button id="yalda-close">ادامه</button>
 
 </div>
 
 <script>
 
-// Exact astronomical solstice:
+// لحظه دقیق انقلاب زمستانی ۲۰۲۶
 // 21 December 2026 at 20:50 UTC
 
 const solstice = new Date(Date.UTC(2026,11,21,20,50,0));
@@ -453,29 +538,27 @@ const fruit = document.getElementById('fruit');
 
 let celebrationStarted = false;
 
-// Update local time
+// نمایش زمان محلی کاربر
 
 document.getElementById('local-time').textContent =
-  solstice.toLocaleString(undefined,{
-    weekday:'short',
-    month:'short',
+  solstice.toLocaleString('fa-IR',{
+    calendar:'persian',
+    year:'numeric',
+    month:'long',
     day:'numeric',
     hour:'2-digit',
     minute:'2-digit',
     timeZoneName:'short'
   });
 
-// Pomegranate explosion
+// اجرای جشن
 
 function celebrateYalda() {
 
-  if (celebrationStarted) return;
+  if(celebrationStarted) return;
 
   celebrationStarted = true;
-
   celebration.classList.add('active');
-
-  // Fruit shaking
 
   fruit.animate([
     {transform:'translateX(0) rotate(0)'},
@@ -488,30 +571,24 @@ function celebrateYalda() {
     iterations:1
   });
 
-  // Explosion
-
-  setTimeout(() => {
+  setTimeout(()=>{
 
     fruit.classList.add('burst');
 
-    // Flash effect
-
     const flash = document.createElement('div');
-    flash.className = 'flash';
+    flash.className='flash';
     celebration.appendChild(flash);
 
-    setTimeout(() => flash.remove(),700);
-
-    // Flying pomegranate seeds
+    setTimeout(()=>flash.remove(),700);
 
     for(let i=0;i<120;i++){
 
-      const seed = document.createElement('div');
-      seed.className = 'seed';
+      const seed=document.createElement('div');
+      seed.className='seed';
 
-      const angle = Math.random()*Math.PI*2;
-      const distance = 100 + Math.random() *
-        Math.max(window.innerWidth,window.innerHeight)*0.7;
+      const angle=Math.random()*Math.PI*2;
+      const distance=100+Math.random()*
+        Math.max(innerWidth,innerHeight)*.7;
 
       seed.style.setProperty(
         '--x',Math.cos(angle)*distance+'px'
@@ -525,8 +602,7 @@ function celebrateYalda() {
         '--r',Math.random()*1200+'deg'
       );
 
-      seed.style.animationDelay =
-        Math.random()*0.25+'s';
+      seed.style.animationDelay=Math.random()*.25+'s';
 
       celebration.appendChild(seed);
 
@@ -536,12 +612,12 @@ function celebrateYalda() {
   },700);
 }
 
-// Countdown
+// شمارش معکوس
 
 function update(){
 
-  const now = new Date();
-  const diff = solstice-now;
+  const now=new Date();
+  const diff=solstice-now;
 
   if(diff<=0){
 
@@ -549,14 +625,13 @@ function update(){
     document.getElementById('passed').style.display='block';
 
     celebrateYalda();
-
     return;
   }
 
-  const days = Math.floor(diff/86400000);
-  const hours = Math.floor((diff%86400000)/3600000);
-  const minutes = Math.floor((diff%3600000)/60000);
-  const seconds = Math.floor((diff%60000)/1000);
+  const days=Math.floor(diff/86400000);
+  const hours=Math.floor((diff%86400000)/3600000);
+  const minutes=Math.floor((diff%3600000)/60000);
+  const seconds=Math.floor((diff%60000)/1000);
 
   document.getElementById('days').textContent=days;
 
@@ -570,7 +645,7 @@ function update(){
     String(seconds).padStart(2,'0');
 }
 
-// Close celebration
+// بستن صفحه جشن
 
 document.getElementById('yalda-close').addEventListener(
   'click',()=>{
@@ -578,7 +653,7 @@ document.getElementById('yalda-close').addEventListener(
   }
 );
 
-// Start
+// شروع شمارش
 
 update();
 setInterval(update,1000);
